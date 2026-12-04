@@ -10,6 +10,8 @@ FONTES = {
   "orca-facil":        [("orca_test/m_1painel.png",0),("orca_test/m_4lista.png",0),("orca_test/m_7doc.png",0)],
   "volta-cliente":     [("volta_test/m_1painel.png",0),("volta_test/m_3visita.png",0),("volta_test/m_6detalhe.png",0)],
   "cartao-na-bio":     [("cartao_test/m_1editor.png",1),("cartao_test/m_3cartao.png",1),("cartao_test/m_2publicar.png",1)],
+  "ficha-facil":       [("shots_new/f1lista.png",0),("shots_new/f3assina.png",0),("shots_new/f2doc.png",0)],
+  "os-facil":          [("shots_new/o1lista.png",0),("shots_new/o2os.png",0),("shots_new/o3valores.png",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
@@ -19,7 +21,9 @@ def carrega(path):
     im = Image.open(os.path.join(S, path)).convert("RGB")
     w, h = im.size
     return im.crop((0, 0, w, min(h, int(w * 2.05))))     # topo da tela, formato de celular
+SO=os.environ.get('SO','').split(',') if os.environ.get('SO') else None
 for slug, fontes in FONTES.items():
+    if SO and slug not in SO: continue
     pasta = os.path.join(RAIZ, "img", "projetos", slug); os.makedirs(pasta, exist_ok=True)
     shots = [carrega(p) for p, _ in fontes]
     for i, im in enumerate(shots, 1):
