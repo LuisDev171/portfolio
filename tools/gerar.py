@@ -164,7 +164,7 @@ def detalhe(p):
 def lista_projetos():
     pre = "../"
     grupos = []
-    for g in ["Para negócios", "Finanças", "Python", "IA"]:
+    for g in ["Para negócios", "Finanças", "Python", "IA e automação"]:
         itens = [p for p in PROJETOS if p["cat"] == g]
         if itens: grupos.append((g, itens))
     sec = ""
