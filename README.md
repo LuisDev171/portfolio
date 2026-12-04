@@ -15,10 +15,16 @@ Feito com **HTML, CSS e JavaScript puros**, sem build e sem bibliotecas.
 
 ```
 portfolio/
-├── index.html      → o conteúdo (textos, seções, links)
-├── css/style.css   → o visual (cores, tamanhos, responsivo)
-├── js/main.js      → o comportamento (menu, formulário, WhatsApp)
-└── img/            → logo, favicon e prints dos projetos
+├── index.html          → a home (textos, seções, links)
+├── servicos.html       → faixas de preço e perguntas frequentes (gerada)
+├── projetos/           → uma página para cada projeto + a lista de todos (geradas)
+├── css/style.css       → o visual (cores, tamanhos, responsivo)
+├── js/main.js          → o comportamento (menu, formulário, WhatsApp)
+├── img/                → logo, favicon, capas e prints dos projetos
+└── tools/
+    ├── projetos.py     → os dados de cada projeto (textos, preço, links)
+    ├── gerar.py        → monta as páginas a partir dos dados
+    └── imagens.py      → monta as capas e os prints dos apps novos
 ```
 
 ## O que editar
@@ -27,8 +33,14 @@ portfolio/
 |---|---|
 | Cores do site | `css/style.css`, bloco `:root` no começo |
 | Número do WhatsApp | `js/main.js` (`WHATSAPP`) e os links `wa.me` do `index.html` |
-| Adicionar um projeto | `index.html`, copie um bloco `<article class="proj">` |
-| Textos e serviços | `index.html` |
+| Texto, preço ou link de um projeto | `tools/projetos.py`, depois rode `python tools/gerar.py` |
+| Adicionar um projeto | copie um bloco em `tools/projetos.py`, ponha as imagens em `img/projetos/<nome>/` e rode `python tools/gerar.py` |
+| Botão "Testar ao vivo" de um projeto | ative o GitHub Pages dele, preencha `demo=` em `tools/projetos.py` e rode `python tools/gerar.py` |
+| Textos da home e serviços | `index.html` (a seção de projetos é refeita pelo `gerar.py`) |
+
+## Páginas geradas
+
+As páginas em `projetos/` e `servicos.html` são geradas por `tools/gerar.py` (Python 3, sem instalar nada). **Não edite essas páginas à mão**: a próxima geração apaga a mudança. Edite `tools/projetos.py` e rode de novo.
 
 ## Publicar grátis
 

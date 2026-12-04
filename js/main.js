@@ -15,16 +15,17 @@ const menuBtn = document.getElementById("menuBtn");
 const menu = document.getElementById("menu");
 
 function alternarMenu(abrir) {
+  if (!menu || !menuBtn) return;
   const aberto = typeof abrir === "boolean" ? abrir : !menu.classList.contains("aberto");
   menu.classList.toggle("aberto", aberto);
   menuBtn.setAttribute("aria-expanded", String(aberto));
   menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
 }
 
-menuBtn.addEventListener("click", () => alternarMenu());
+if (menuBtn && menu) menuBtn.addEventListener("click", () => alternarMenu());
 
 // Fecha o menu ao escolher um item ou apertar Esc.
-menu.addEventListener("click", (e) => {
+if (menu) menu.addEventListener("click", (e) => {
   if (e.target.closest("a")) alternarMenu(false);
 });
 document.addEventListener("keydown", (e) => {
@@ -56,7 +57,7 @@ if ("IntersectionObserver" in window) {
 const form = document.getElementById("form");
 const erro = document.getElementById("erro");
 
-form.addEventListener("submit", (e) => {
+if (form) form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const nome = form.nome.value.trim();
