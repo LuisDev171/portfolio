@@ -13,6 +13,7 @@ FONTES = {
   "ficha-facil":       [("shots_new/f1lista.png",0),("shots_new/f3assina.png",0),("shots_new/f2doc.png",0)],
   "os-facil":          [("shots_new/o1lista.png",0),("shots_new/o2os.png",0),("shots_new/o3valores.png",0)],
   "pet-facil":         [("shots_new/p1avisar.png",0),("shots_new/p2pets.png",0),("shots_new/p3pet.png",0)],
+  "marmita-facil":     [("shots_new/m1hoje.png",0),("shots_new/m2novo.png",0),("shots_new/m3pedido.png",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
