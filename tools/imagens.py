@@ -18,6 +18,7 @@ FONTES = {
   "rifa-facil":        [("shots_new/r1lista.png",0),("shots_new/r2grade.png",0),("shots_new/r3comp.png",0)],
   "treino-facil":      [("shots_new/t1alunos.png",0),("shots_new/t2aluno.png",0),("shots_new/t4treino.png",0)],
   "locacao-facil":     [("shots_loc/l1agenda.png",0),("shots_loc/l3nova.png",0),("shots_loc/l2locacao.png",0)],
+  "aula-facil":        [("shots_aula/a1hoje.png",0),("shots_aula/a2aluno.png",0),("shots_aula/a3nova.png",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
