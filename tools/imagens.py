@@ -21,6 +21,7 @@ FONTES = {
   "aula-facil":        [("shots_aula/a1hoje.png",0),("shots_aula/a2aluno.png",0),("shots_aula/a3nova.png",0)],
   "obra-facil":        [("shots_obra/o1obras.png",0),("shots_obra/o2obra.png",0),("shots_obra/o3lanca.png",0)],
   "salao-facil":       [("shots_salao/s1agenda.png",0),("shots_salao/s4novo.png",0),("shots_salao/s3clientes.png",0)],
+  "aluguel-facil":     [("alug/prints/1mes.jpg",0),("alug/prints/2imovel.jpg",0),("alug/prints/3imoveis.jpg",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
