@@ -29,6 +29,7 @@ FONTES = {
   "diarista-facil":    [("diarista/prints/1semana.jpg",0),("diarista/prints/3clientes.jpg",0),("diarista/prints/4ganhos.jpg",0)],
   "condominio-facil":  [("condo/prints/1taxas.jpg",0),("condo/prints/2unidade.jpg",0),("condo/prints/4caixa.jpg",0)],
   "comissao-facil":    [("comis/prints/1vendas.jpg",0),("comis/prints/2receber.jpg",0),("comis/prints/4mes.jpg",0)],
+  "igreja-facil":      [("igreja/prints/1inicio.jpg",0),("igreja/prints/3membro.jpg",0),("igreja/prints/4caixa.jpg",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
