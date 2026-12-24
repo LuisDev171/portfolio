@@ -40,12 +40,14 @@
         <nav class="migalhas" aria-label="Você está em"><a href="../index.html">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Projetos</span></nav>
         <p class="etiqueta">Portfólio</p>
         <h1>Todos os projetos</h1>
-        <p class="hero__lead">37 projetos entre apps para pequenos negócios, ferramentas financeiras e estudos em Python. Abra cada um para ver o problema, o que ele faz e o que ainda falta.</p>
+        <nav class="abas-cat" aria-label="Categorias de projetos"><a class="aba" href="#negocios">Para negócios <span>31</span></a><a class="aba" href="#agronegocio">Agronegócio <span>10</span></a><a class="aba" href="#financas">Finanças <span>2</span></a><a class="aba" href="#python">Python <span>2</span></a><a class="aba" href="#ia">IA e automação <span>2</span></a></nav>
+        <p class="hero__lead">37 projetos prontos ou em andamento, entre apps para pequenos negócios, ferramentas financeiras e estudos em Python. Abra cada um para ver o problema, o que ele faz e o que ainda falta.</p>
       </div>
     </section>
     <section class="secao">
       <div class="container">
-        <h2 class="h2s">Para negócios</h2>
+        <h2 class="h2s" id="negocios">Para negócios</h2>
+        
         <div class="grade grade--3">
           <article class="proj revelar">
             <img src="../img/projetos/agenda-barber/capa.jpg" alt="Telas do app Agenda Barber" width="1500" height="900" loading="lazy">
@@ -331,7 +333,106 @@
     </section>
     <section class="secao secao--alt">
       <div class="container">
-        <h2 class="h2s">Finanças</h2>
+        <h2 class="h2s" id="agronegocio">Agronegócio</h2>
+        <p class="texto texto--p">Linha de sistemas para a propriedade rural, em planejamento: vários usuários, dados na nuvem e uso no campo mesmo com pouco sinal. Nenhum deles está pronto ainda. Se algum faz sentido para você, me chame para conversarmos.</p>
+        <div class="grade grade--3">
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">🌱</div>
+            <div class="proj__corpo">
+              <h3>Gestão de Operações de Campo <span class="estado estado--plan">Planejado</span></h3>
+              <p>Registro das atividades da lavoura por talhão (plantio, adubação, aplicação e colheita), com custo e fotos.</p>
+              <ul class="tags"><li>Campo</li><li>Talhões</li><li>Offline</li></ul>
+              <a class="link" href="../projetos/agro-operacoes-campo.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">📦</div>
+            <div class="proj__corpo">
+              <h3>Almoxarifado Rural <span class="estado estado--plan">Planejado</span></h3>
+              <p>Controle de insumos, defensivos, sementes, ração, combustível e peças, com estoque mínimo e validade.</p>
+              <ul class="tags"><li>Estoque</li><li>Insumos</li><li>Validade</li></ul>
+              <a class="link" href="../projetos/agro-almoxarifado.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">🐄</div>
+            <div class="proj__corpo">
+              <h3>Rastreabilidade de Rebanho <span class="estado estado--plan">Planejado</span></h3>
+              <p>Cadastro de animais por brinco, pesagens, calendário sanitário, reprodução e movimentação entre pastos.</p>
+              <ul class="tags"><li>Pecuária</li><li>Manejo</li><li>Offline</li></ul>
+              <a class="link" href="../projetos/agro-rebanho.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">💰</div>
+            <div class="proj__corpo">
+              <h3>Controladoria Rural <span class="estado estado--plan">Planejado</span></h3>
+              <p>Contas a pagar e a receber, fluxo de caixa e resultado por safra, lote ou atividade rural.</p>
+              <ul class="tags"><li>Financeiro</li><li>Safra</li><li>Custos</li></ul>
+              <a class="link" href="../projetos/agro-controladoria.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">🚜</div>
+            <div class="proj__corpo">
+              <h3>Gestão de Máquinas e Frota Rural <span class="estado estado--plan">Planejado</span></h3>
+              <p>Controle de tratores e implementos: horas de uso, manutenção preventiva, abastecimento e custo por hora.</p>
+              <ul class="tags"><li>Máquinas</li><li>Manutenção</li><li>Custos</li></ul>
+              <a class="link" href="../projetos/agro-frota.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">🌾</div>
+            <div class="proj__corpo">
+              <h3>Planejamento de Safra e Produtividade <span class="estado estado--plan">Planejado</span></h3>
+              <p>Planejamento por talhão, produtividade (como sacas por hectare), comparação entre safras e margem.</p>
+              <ul class="tags"><li>Safra</li><li>Produtividade</li><li>Análise</li></ul>
+              <a class="link" href="../projetos/agro-safra.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">🥛</div>
+            <div class="proj__corpo">
+              <h3>Gestão da Produção Leiteira <span class="estado estado--plan">Planejado</span></h3>
+              <p>Produção por animal e por tanque, qualidade, entregas ao laticínio e receita por litro.</p>
+              <ul class="tags"><li>Leite</li><li>Produção</li><li>Qualidade</li></ul>
+              <a class="link" href="../projetos/agro-leite.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">👷</div>
+            <div class="proj__corpo">
+              <h3>Gestão de Mão de Obra Rural <span class="estado estado--plan">Planejado</span></h3>
+              <p>Equipe, diárias, empreitadas, escalas e adiantamentos da propriedade.</p>
+              <ul class="tags"><li>Equipe</li><li>Diárias</li><li>Pagamentos</li></ul>
+              <a class="link" href="../projetos/agro-mao-de-obra.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">🌽</div>
+            <div class="proj__corpo">
+              <h3>Armazenagem e Comercialização de Grãos <span class="estado estado--plan">Planejado</span></h3>
+              <p>Estoque de grãos e produção, contratos de venda, romaneios e entregas.</p>
+              <ul class="tags"><li>Grãos</li><li>Armazém</li><li>Contratos</li></ul>
+              <a class="link" href="../projetos/agro-graos.html">Ver detalhes →</a>
+            </div>
+          </article>
+          <article class="proj revelar">
+            <div class="proj__py" aria-hidden="true">📊</div>
+            <div class="proj__corpo">
+              <h3>Painel Gerencial da Propriedade <span class="estado estado--plan">Planejado</span></h3>
+              <p>Indicadores de caixa, estoques, alertas e metas da safra reunidos em uma única tela.</p>
+              <ul class="tags"><li>Painel</li><li>Indicadores</li><li>Gestão</li></ul>
+              <a class="link" href="../projetos/agro-painel.html">Ver detalhes →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="secao">
+      <div class="container">
+        <h2 class="h2s" id="financas">Finanças</h2>
+        
         <div class="grade grade--3">
           <article class="proj revelar">
             <img src="../img/caixa.jpg" alt="Telas do app Meu Caixa" width="1500" height="900" loading="lazy">
@@ -354,9 +455,10 @@
         </div>
       </div>
     </section>
-    <section class="secao">
+    <section class="secao secao--alt">
       <div class="container">
-        <h2 class="h2s">Python</h2>
+        <h2 class="h2s" id="python">Python</h2>
+        
         <div class="grade grade--3">
           <article class="proj revelar">
             <div class="proj__py" aria-hidden="true">🐍</div>
@@ -379,9 +481,10 @@
         </div>
       </div>
     </section>
-    <section class="secao secao--alt">
+    <section class="secao">
       <div class="container">
-        <h2 class="h2s">IA e automação</h2>
+        <h2 class="h2s" id="ia">IA e automação</h2>
+        
         <div class="grade grade--3">
           <article class="proj revelar">
             <div class="proj__py" aria-hidden="true">🤖</div>

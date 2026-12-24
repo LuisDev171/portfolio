@@ -289,3 +289,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .proj__py { aspect-ratio: 5 / 3; display: grid; place-items: center; font-size: 72px; background: var(--superficie-2); border-bottom: 1px solid var(--linha); }
 @media (max-width: 960px) { .duas { grid-template-columns: 1fr; gap: 36px; } }
 @media (max-width: 760px) { .pagina-hero { padding: 48px 0 40px; } .mais .btn { width: 100%; } }
+
+.estado--plan { color: #93c5fd; border-color: #1e40af; background: rgba(30, 64, 175, .25); }
+.abas-cat { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+.aba { font-size: 14px; font-weight: 600; color: var(--texto); background: var(--superficie-2); border: 1px solid var(--linha); padding: 8px 16px; border-radius: 999px; text-decoration: none; }
+.aba span { color: var(--suave); font-weight: 500; margin-left: 4px; }
+.aba:hover, .aba:focus-visible { border-color: var(--lilas); }

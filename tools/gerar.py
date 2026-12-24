@@ -76,7 +76,7 @@ def pagina(pre, titulo, desc, corpo, og=None):
 def card(p, pre):
     c = capa(p)
     img = f'<img src="{pre}{c}" alt="Telas do app {e(p["nome"])}" width="1500" height="900" loading="lazy">' if c else f'<div class="proj__py" aria-hidden="true">{p.get("emoji","🛠️")}</div>'
-    st = ' <span class="estado estado--dev">Em desenvolvimento</span>' if p["status"] == "Em desenvolvimento" else (' <span class="estado estado--no-ar">No ar</span>' if p["status"] == "No ar" else "")
+    st = ' <span class="estado estado--plan">Planejado</span>' if p["status"] == "Planejado" else (' <span class="estado estado--dev">Em desenvolvimento</span>' if p["status"] == "Em desenvolvimento" else (' <span class="estado estado--no-ar">No ar</span>' if p["status"] == "No ar" else ""))
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     return f'''          <article class="proj revelar">
             {img}
@@ -96,16 +96,19 @@ def detalhe(p):
              else '<p class="preco__v">Sob consulta</p><p class="preco__t">Conte o que você precisa e eu passo o valor.</p>')
     botoes = []
     if p["demo"]: botoes.append(f'<a class="btn" href="{e(p["demo"])}" target="_blank" rel="noopener noreferrer">Testar ao vivo</a>')
-    botoes.append(f'<a class="btn{" btn--ghost" if p["demo"] else ""}" href="https://github.com/LuisDev171/{e(p["repo"])}" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a>')
-    if p["cat"] != "Python":
+    if p["status"] != "Planejado": botoes.append(f'<a class="btn{" btn--ghost" if p["demo"] else ""}" href="https://github.com/LuisDev171/{e(p["repo"])}" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a>')
+    if p["status"] == "Planejado":
+        botoes.append(f'<a class="btn" href="{zap("Olá, Luis! Vi o sistema " + p["nome"] + " (agronegócio) no seu portfólio e quero saber mais.")}" target="_blank" rel="noopener noreferrer">Quero saber mais</a>')
+    elif p["cat"] != "Python":
         botoes.append(f'<a class="btn btn--ghost" href="{zap("Olá, Luis! Vi o projeto " + p["nome"] + " no seu portfólio e quero algo parecido para o meu negócio.")}" target="_blank" rel="noopener noreferrer">Quero um para o meu negócio</a>')
-    estado = f'<span class="estado estado--dev">{e(p["status"])}</span>' if p["status"] == "Em desenvolvimento" else (f'<span class="estado estado--no-ar">{e(p["status"])}</span>' if p["status"] == "No ar" else f'<span class="estado">{e(p["status"])}</span>')
+    estado = f'<span class="estado estado--plan">{e(p["status"])}</span>' if p["status"] == "Planejado" else f'<span class="estado estado--dev">{e(p["status"])}</span>' if p["status"] == "Em desenvolvimento" else (f'<span class="estado estado--no-ar">{e(p["status"])}</span>' if p["status"] == "No ar" else f'<span class="estado">{e(p["status"])}</span>')
     galeria = ""
     if gal:
         figs = "".join(f'<li><img src="{pre}{g}" alt="Tela {i} do app {e(p["nome"])}" width="540" height="1100" loading="lazy"></li>' for i, g in enumerate(gal, 1))
         galeria = f'<section class="secao secao--alt"><div class="container"><h2 class="h2s">Como fica no celular</h2><ul class="galeria">{figs}</ul></div></section>'
     elif c:
         galeria = f'<section class="secao secao--alt"><div class="container"><img class="capa-grande" src="{pre}{c}" alt="Telas do app {e(p["nome"])}" width="1500" height="900"></div></section>'
+    codigo = '<p class="texto texto--p">Ainda em planejamento: este sistema ainda não foi desenvolvido. Se ele fizer sentido para a sua propriedade, me chame para combinarmos o que ele precisa ter.</p>' if p["status"] == "Planejado" else f'''<p class="texto texto--p">Código aberto no GitHub, em <a class="link" href="https://github.com/LuisDev171/{e(p["repo"])}" target="_blank" rel="noopener noreferrer">LuisDev171/{e(p["repo"])}</a>.</p>'''
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     outros = [q for q in PROJETOS if q["slug"] != p["slug"] and q["cat"] == p["cat"]][:3]
     if len(outros) < 3: outros += [q for q in PROJETOS if q["slug"] != p["slug"] and q not in outros and q["destaque"]][:3 - len(outros)]
@@ -147,7 +150,7 @@ def detalhe(p):
         <div>
           <h2 class="h2s">Tecnologias</h2>
           <ul class="tags tags--grande">{"".join(f"<li>{e(t)}</li>" for t in p["tags"])}</ul>
-          <p class="texto texto--p">Código aberto no GitHub, em <a class="link" href="https://github.com/LuisDev171/{e(p["repo"])}" target="_blank" rel="noopener noreferrer">LuisDev171/{e(p["repo"])}</a>.</p>
+          {codigo}
         </div>
       </div>
     </section>
@@ -161,10 +164,18 @@ def detalhe(p):
     </section>'''
     return pagina(pre, f'{p["nome"]} | Luis Dev', p["resumo"], corpo, og=capa(p))
 
+def slug_cat(g):
+    return {"Para negócios": "negocios", "Agronegócio": "agronegocio", "Finanças": "financas", "Python": "python", "IA e automação": "ia"}.get(g, "outros")
+
+def nota_cat(g):
+    if g == "Agronegócio":
+        return '<p class="texto texto--p">Linha de sistemas para a propriedade rural, em planejamento: vários usuários, dados na nuvem e uso no campo mesmo com pouco sinal. Nenhum deles está pronto ainda. Se algum faz sentido para você, me chame para conversarmos.</p>'
+    return ""
+
 def lista_projetos():
     pre = "../"
     grupos = []
-    for g in ["Para negócios", "Finanças", "Python", "IA e automação"]:
+    for g in ["Para negócios", "Agronegócio", "Finanças", "Python", "IA e automação"]:
         itens = [p for p in PROJETOS if p["cat"] == g]
         if itens: grupos.append((g, itens))
     sec = ""
@@ -172,19 +183,22 @@ def lista_projetos():
         alt = " secao--alt" if i % 2 else ""
         sec += f'''    <section class="secao{alt}">
       <div class="container">
-        <h2 class="h2s">{e(g)}</h2>
+        <h2 class="h2s" id="{slug_cat(g)}">{e(g)}</h2>
+        {nota_cat(g)}
         <div class="grade grade--3">
 {chr(10).join(card(p, pre) for p in itens)}
         </div>
       </div>
     </section>
 '''
+    abas = "".join(f'<a class="aba" href="#{slug_cat(g)}">{e(g)} <span>{len(it)}</span></a>' for g, it in grupos)
     corpo = f'''    <section class="pagina-hero">
       <div class="container">
         <nav class="migalhas" aria-label="Você está em"><a href="{pre}index.html">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Projetos</span></nav>
         <p class="etiqueta">Portfólio</p>
         <h1>Todos os projetos</h1>
-        <p class="hero__lead">{len(PROJETOS)} projetos entre apps para pequenos negócios, ferramentas financeiras e estudos em Python. Abra cada um para ver o problema, o que ele faz e o que ainda falta.</p>
+        <nav class="abas-cat" aria-label="Categorias de projetos">{abas}</nav>
+        <p class="hero__lead">{len([q for q in PROJETOS if q["status"] != "Planejado"])} projetos prontos ou em andamento, entre apps para pequenos negócios, ferramentas financeiras e estudos em Python. Abra cada um para ver o problema, o que ele faz e o que ainda falta.</p>
       </div>
     </section>
 {sec}'''
@@ -250,7 +264,7 @@ def secao_home():
         <div class="grade grade--3">
 {chr(10).join(card(p, "") for p in destaques)}
         </div>
-        <p class="mais"><a class="btn btn--ghost" href="projetos/index.html">Ver os {len(PROJETOS)} projetos</a> <a class="btn btn--ghost" href="servicos.html">Ver preços</a></p>
+        <p class="mais"><a class="btn btn--ghost" href="projetos/index.html">Ver os {len([q for q in PROJETOS if q["status"] != "Planejado"])} projetos</a> <a class="btn btn--ghost" href="servicos.html">Ver preços</a></p>
       </div>
     </section>
 
