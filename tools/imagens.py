@@ -32,6 +32,7 @@ FONTES = {
   "igreja-facil":      [("igreja/prints/1inicio.jpg",0),("igreja/prints/3membro.jpg",0),("igreja/prints/4caixa.jpg",0)],
   "mecanico-facil":    [("mecanico/prints/1oficina.jpg",0),("mecanico/prints/2ordem.jpg",0),("mecanico/prints/4mes.jpg",0)],
   "encomenda-facil":   [("encomenda/prints/1agenda.jpg",0),("encomenda/prints/3receber.jpg",0),("encomenda/prints/4mes.jpg",0)],
+  "agro-operacoes-campo": [("campo/prints/1-talhoes.jpg",0),("campo/prints/5-custos.jpg",0),("campo/prints/4-atividades.jpg",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
