@@ -34,6 +34,7 @@ FONTES = {
   "encomenda-facil":   [("encomenda/prints/1agenda.jpg",0),("encomenda/prints/3receber.jpg",0),("encomenda/prints/4mes.jpg",0)],
   "agro-operacoes-campo": [("campo/prints/1-talhoes.jpg",0),("campo/prints/5-custos.jpg",0),("campo/prints/4-atividades.jpg",0)],
   "agro-almoxarifado": [("almox/prints/1-estoque.jpg",0),("almox/prints/4-alertas.jpg",0),("almox/prints/2-item.jpg",0)],
+  "agro-rebanho": [("rebanho/prints/1-rebanho.jpg",0),("rebanho/prints/2-animal.jpg",0),("rebanho/prints/4-alertas.jpg",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
