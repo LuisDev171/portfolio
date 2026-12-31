@@ -41,6 +41,7 @@ FONTES = {
   "agro-leite": [("leite/prints/1-hoje.jpg",0),("leite/prints/2-vaca.jpg",0),("leite/prints/5-mes.jpg",0)],
   "agro-mao-de-obra": [("mao/prints/1-hoje.jpg",0),("mao/prints/2-pessoa.jpg",0),("mao/prints/5-mes.jpg",0)],
   "agro-graos": [("graos/prints/1-estoque.jpg",0),("graos/prints/2-local.jpg",0),("graos/prints/5-vendas.jpg",0)],
+  "agro-painel": [("painel/prints/1-resumo.jpg",0),("painel/prints/2-atencao.jpg",0),("painel/prints/3-areas.jpg",0)],
   "fila-facil":        [("fila_test/m_6demo.png",1),("fila_test/m_3hoje.png",1),("fila_test/m_4cartaz.png",0)],
 }
 def arredonda(im, r):
